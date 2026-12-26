@@ -189,7 +189,7 @@ const ClosingCTA: React.FC<{
           }
           className="inline-flex items-center gap-2 rounded-lg bg-[#D98148] px-6 py-3.5 text-sm font-semibold text-[#111820] transition-colors hover:bg-[#F7F6F1]"
         >
-          Demander une étude de site
+          Demander un devis
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
         <a
@@ -286,41 +286,7 @@ const HOME_SERVICES_META = [
   },
 ];
 
-const HOME_SECTOR_HIGHLIGHTS = [
-  {
-    number: '01 — Environnements de production',
-    tag: 'Production',
-    title: 'Usines & ateliers',
-    description: 'Zones de travail, passages, stockage et repères opérationnels.',
-    image: IMAGES.secteurs,
-    cardClass: 'bg-[#142737] text-[#F7F6F1]',
-    tagClass: 'bg-[#A64A1D] text-[#FFFFFF]',
-    descClass: 'text-[#EEECE5]/78',
-    numClass: 'text-[#EEECE5]/70',
-  },
-  {
-    number: '02 — Stockage & distribution',
-    tag: 'Stockage & logistique',
-    title: 'Entrepôts & logistique',
-    description: 'Allées, zones de préparation, circulation et identification des espaces.',
-    image: IMAGES.hero,
-    cardClass: 'bg-[#E6DFD3] text-[#142737]',
-    tagClass: 'bg-[#142737]/90 text-[#F7F6F1]',
-    descClass: 'text-[#142737]/78',
-    numClass: 'text-[#142737]/68',
-  },
-  {
-    number: '03 — Espaces professionnels',
-    tag: 'Sites professionnels',
-    title: 'Sites & infrastructures',
-    description: 'Orientation, informations utiles et lecture des accès pour les usagers.',
-    image: IMAGES.marquage,
-    cardClass: 'bg-[#EEECE5] text-[#142737]',
-    tagClass: 'bg-[#142737]/90 text-[#F7F6F1]',
-    descClass: 'text-[#142737]/78',
-    numClass: 'text-[#142737]/68',
-  },
-];
+
 
 
 
@@ -402,16 +368,15 @@ const HomePage: React.FC<{
                 id="home-hero-title"
                 className="mt-6 font-['Manrope'] text-[clamp(2.5rem,5.4vw,4.65rem)] font-bold leading-[1.03] tracking-[-0.04em] text-[#142737]"
               >
-                Organisez vos flux industriels.
+                Marquage au sol et
                 <br />
-                <span className="font-editorial-serif text-[#A64A1D]">
-                  Sécurisez chaque circulation.
-                </span>
+                signalisation industrielle
+                <br />
+                <span className="font-editorial-serif text-[#A64A1D]">au Maroc</span>
               </h1>
               <p className="mt-4 max-w-xl text-base leading-[1.65] text-[#58656E] sm:mt-6 sm:text-[17px]">
-                RIAS Concept accompagne les entreprises industrielles au Maroc dans le
-                marquage au sol, la signalétique professionnelle et la conception de plans de
-                circulation pour des sites plus sûrs, plus lisibles et mieux organisés.
+                Nous organisons les flux piétons et engins des usines et entrepôts, de l'étude
+                au marquage, à Casablanca-Settat et dans les zones industrielles voisines.
               </p>
               <div className="home-hero-actions mt-6 flex flex-wrap items-center gap-3.5 sm:mt-8">
                 <a
@@ -426,88 +391,33 @@ const HomePage: React.FC<{
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="#secteurs"
+                  href="#expertises"
                   onClick={(e) => {
-                    trackEvent('cta_click', { cta_name: 'hero_sectors', placement: 'hero' });
-                    scrollToSection('secteurs')(e);
+                    trackEvent('cta_click', { cta_name: 'hero_expertises', placement: 'hero' });
+                    scrollToSection('expertises')(e);
                   }}
                   className="home-hero-cta inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] border border-[#142737]/28 bg-transparent px-6 text-xs font-bold tracking-[0.06em] text-[#142737] transition-colors duration-200 hover:border-[#142737] hover:bg-[#142737] hover:text-[#F7F6F1]"
                 >
-                  Voir nos secteurs
+                  Découvrir nos expertises
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
-
-
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold text-[#142737]">
+                <a href={COMPANY.phoneHref} onClick={() => trackEvent('phone_click', { placement: 'home_hero' })} className="inline-flex min-h-11 items-center gap-2 hover:text-[#A64A1D]"><Phone className="h-4 w-4 text-[#A64A1D]" aria-hidden="true" />{COMPANY.phoneDisplay}</a>
+                <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { placement: 'home_hero' })} className="inline-flex min-h-11 items-center gap-2 hover:text-[#A64A1D]"><MessageCircle className="h-4 w-4 text-[#A64A1D]" aria-hidden="true" />WhatsApp</a>
+              </div>
             </div>
 
-            <figure className="editorial-hero-clip group relative isolate m-0 min-h-[400px] overflow-hidden bg-[#142737] sm:min-h-[500px] lg:min-h-[590px]">
-              <EditorialImg
-                asset={IMAGES.hero}
-                priority
-                className="absolute inset-0 h-full w-full scale-[1.015] object-cover object-center contrast-[1.04] saturate-[0.8] transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1721]/80 via-[#0A1721]/30 to-[#0A1721]/5"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute right-6 top-6 bg-[#A64A1D] px-3.5 py-2.5 text-[10px] font-bold tracking-[0.14em] text-[#FFFFFF] sm:right-8 sm:top-8"
-              >
-                RIAS / CONCEPT
+            <figure className="m-0 min-w-0">
+              <div className="editorial-hero-clip group relative isolate min-h-[400px] overflow-hidden bg-[#142737] sm:min-h-[500px] lg:min-h-[590px]">
+                <EditorialImg asset={IMAGES.hero} priority className="absolute inset-0 h-full w-full scale-[1.015] object-cover object-center contrast-[1.04] saturate-[0.8] transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1721]/45 via-[#0A1721]/10 to-[#0A1721]/5" />
+                <span aria-hidden="true" className="absolute right-6 top-6 bg-[#A64A1D] px-3.5 py-2.5 text-[10px] font-bold tracking-[0.14em] text-[#FFFFFF] sm:right-8 sm:top-8">RIAS / CONCEPT</span>
               </div>
-              <div
-                aria-hidden="true"
-                className="absolute bottom-12 left-6 right-6 max-w-md text-[#FFFFFF] sm:bottom-14 sm:left-10"
-              >
-                <span className="mb-3 block text-[11px] font-semibold tracking-[0.14em] text-[#F0B182]">
-                  Observer · Structurer · Orienter
-                </span>
-                <strong className="font-editorial-serif block text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.04] text-[#FFFFFF]">
-                  Chaque flux
-                  <br />
-                  commence par
-                  <br />
-                  une lecture claire.
-                </strong>
-              </div>
-              <figcaption className="absolute bottom-4 right-5 text-[10px] tracking-[0.06em] text-[#F7F6F1]/75 sm:right-6">
-                Visuel d’illustration · entrepôt et logistique
-              </figcaption>
+              <figcaption className="mt-3 text-sm leading-relaxed text-[#46545E]">Visuel d’illustration · entrepôt et logistique</figcaption>
             </figure>
           </div>
 
-          <div
-            className="home-hero-proof mx-auto mt-8 grid max-w-7xl gap-5 border-t border-[#142737]/15 px-5 pt-5 sm:mt-10 sm:grid-cols-3 sm:px-8 sm:pt-6"
-            role="list"
-            aria-label="Repères sur RIAS Concept"
-          >
-            <div role="listitem" className="flex items-start gap-3">
-              <strong className="font-editorial-serif tabular-nums text-2xl leading-none text-[#A64A1D]">
-                {COMPANY.foundedYear}
-              </strong>
-              <span className="text-xs font-semibold leading-snug text-[#58656E]">
-                Entreprise fondée
-                <br />
-                au Maroc
-              </span>
-            </div>
-            <div role="listitem" className="flex items-start gap-3">
-              <span className="font-editorial-serif text-2xl leading-none text-[#A64A1D]">03</span>
-              <span className="text-xs font-semibold leading-snug text-[#58656E]">
-                Expertises complémentaires
-                <br />
-                pour organiser vos sites
-              </span>
-            </div>
-            <div role="listitem" className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#A64A1D]" aria-hidden="true" />
-              <span className="text-xs font-semibold leading-snug text-[#58656E]">
-                Intervention : {COMPANY.serviceArea}
-              </span>
-            </div>
-          </div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#142737]/15 pt-5 text-xs font-medium tracking-[0.06em] text-[#58656E]">
             <span>{COMPANY.signature}</span>
             <a
@@ -522,7 +432,69 @@ const HomePage: React.FC<{
         </div>
       </section>
 
-      {/* 2. Navy Ticker Band */}
+      {/* 3. Target industrial sectors */}
+      <section
+        id="secteurs"
+        aria-labelledby="sectors-title"
+        className="bg-[#FFFEFA] py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mb-12 grid gap-6 lg:grid-cols-[1.2fr_0.65fr] lg:items-end lg:gap-12">
+            <div>
+              <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
+                Terrains d’application
+              </p>
+              <h2
+                id="sectors-title"
+                className="mt-4 font-['Manrope'] text-[clamp(2.1rem,4.2vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#142737]"
+              >
+                Pensé pour les lieux
+                <br />
+                où{' '}
+                <span className="font-editorial-serif text-[#142737]">
+                  tout doit être clair.
+                </span>
+              </h2>
+            </div>
+            <div className="lg:pb-1">
+              <p className="max-w-md text-base leading-relaxed text-[#58656E]">
+                Les besoins varient selon les activités, les contraintes et les usages d’un site. La
+                réponse part de son fonctionnement réel, pas d’un modèle générique.
+              </p>
+              <a
+                href="/secteurs/"
+                onClick={linkTo('/secteurs/')}
+                className="mt-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
+              >
+                Voir les {SECTORS.length} secteurs ciblés
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { title: 'Automobile', description: 'Sites de production et équipementiers.' },
+              { title: 'Aéronautique', description: 'Environnements industriels et zones de production.' },
+              { title: 'Agroalimentaire', description: 'Zones de transformation, conditionnement et stockage.' },
+              { title: 'Logistique', description: 'Entrepôts, plateformes et centres de distribution.' },
+              { title: 'Industrie manufacturière', description: 'Usines, ateliers et lignes de fabrication.' },
+            ].map((sector, index) => (
+              <article key={sector.title} className="flex min-h-[170px] flex-col border border-[#142737]/12 bg-[#F7F6F1] p-6">
+                <span className="text-sm font-semibold tracking-[0.08em] text-[#A64A1D]">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="mt-5 font-['Manrope'] text-xl font-semibold leading-snug text-[#142737]">{sector.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#46545E]">{sector.description}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 text-sm leading-relaxed text-[#46545E]">
+            Ces secteurs décrivent les environnements auxquels les expertises peuvent s’appliquer,
+            et non une liste de références clients publiées.
+          </p>
+        </div>
+      </section>
+
+      {/* Service capability strip */}
       <div
         role="region"
         aria-label="Les composantes de l’approche RIAS"
@@ -549,7 +521,7 @@ const HomePage: React.FC<{
         </div>
       </div>
 
-      {/* 4. Three Core Services — Editorial Hairline Grid */}
+      {/* 4. Core services — Editorial Hairline Grid */}
       <section
         id="expertises"
         aria-labelledby="services-title"
@@ -645,95 +617,21 @@ const HomePage: React.FC<{
               );
             })}
           </div>
-          <p className="mt-5 text-xs text-[#58656E]">
+          <p className="mt-5 text-sm leading-relaxed text-[#46545E]">
             Les visuels présentés sont des illustrations de concepts d’organisation industrielle,
             et non des photographies de chantiers clients.
           </p>
+          <div className="mt-8 flex flex-col gap-4 border-t border-[#142737]/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-2xl">
+              <h3 className="font-['Manrope'] text-xl font-semibold text-[#142737]">Maintenance et rénovation</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#46545E]">Maintenance et rénovation des marquages et dispositifs de signalétique existants.</p>
+            </div>
+            <a href="#contact-accueil" onClick={scrollToSection('contact-accueil')} className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#A64A1D] hover:text-[#142737]">Demander un devis <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          </div>
         </div>
       </section>
 
-      {/* 6. Sectors Asymmetric Grid */}
-      <section
-        id="secteurs"
-        aria-labelledby="sectors-title"
-        className="bg-[#FFFEFA] py-20 sm:py-28"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mb-12 grid gap-6 lg:grid-cols-[1.2fr_0.65fr] lg:items-end lg:gap-12">
-            <div>
-              <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
-                Terrains d’application
-              </p>
-              <h2
-                id="sectors-title"
-                className="mt-4 font-['Manrope'] text-[clamp(2.1rem,4.2vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-[#142737]"
-              >
-                Pensé pour les lieux
-                <br />
-                où{' '}
-                <span className="font-editorial-serif text-[#142737]">
-                  tout doit être clair.
-                </span>
-              </h2>
-            </div>
-            <div className="lg:pb-1">
-              <p className="max-w-md text-base leading-relaxed text-[#58656E]">
-                Les besoins varient selon les activités, les contraintes et les usages d’un site. La
-                réponse part de son fonctionnement réel, pas d’un modèle générique.
-              </p>
-              <a
-                href="/secteurs/"
-                onClick={linkTo('/secteurs/')}
-                className="mt-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.06em] text-[#A64A1D] transition-colors hover:text-[#142737]"
-              >
-                Voir les {SECTORS.length} secteurs ciblés
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr]">
-            {HOME_SECTOR_HIGHLIGHTS.map((sector, idx) => (
-              <article
-                key={sector.title}
-                className={`group flex min-h-[360px] flex-col justify-between gap-5 p-6 transition-transform duration-200 hover:-translate-y-1 ${sector.cardClass} ${
-                  idx === 0 ? 'md:col-span-2 lg:col-span-1' : ''
-                }`}
-              >
-                <span className={`tabular-nums text-[11px] font-semibold tracking-[0.1em] ${sector.numClass}`}>
-                  {sector.number}
-                </span>
-                <figure className="relative m-0 h-44 w-full overflow-hidden bg-[#142737]/15">
-                  <EditorialImg
-                    asset={sector.image}
-                    className="h-full w-full object-cover contrast-[1.04] saturate-[0.76] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className={`absolute bottom-2.5 left-2.5 px-2.5 py-1.5 text-[10px] font-bold tracking-[0.1em] ${sector.tagClass}`}
-                  >
-                    {sector.tag}
-                  </span>
-                </figure>
-                <div>
-                  <h3 className="font-['Manrope'] text-[1.45rem] font-semibold leading-tight tracking-[-0.025em]">
-                    {sector.title}
-                  </h3>
-                  <p className={`mt-2 max-w-xs text-sm leading-relaxed ${sector.descClass}`}>
-                    {sector.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="mt-5 text-xs text-[#58656E]">
-            Ces environnements représentent des domaines d’application possibles, et non une liste
-            de références clients publiées.
-          </p>
-        </div>
-      </section>
-
-      {/* 7. Method Band — 4-Column Navy Timeline */}
+      {/* 5. Method Band — 4-Column Navy Timeline */}
       <section
         id="methode"
         aria-labelledby="method-title"
@@ -813,34 +711,7 @@ const HomePage: React.FC<{
         </div>
       </section>
 
-      {/* 9. Interactive Simulator */}
-      <section
-        id="simulateur"
-        aria-labelledby="simulator-title"
-        className="border-y border-[#142737]/10 bg-[#EEECE5] py-20 sm:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mb-10 max-w-2xl">
-            <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
-              Outil d’orientation
-            </p>
-            <h2
-              id="simulator-title"
-              className="mt-4 font-['Manrope'] text-[clamp(1.9rem,3.4vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#142737]"
-            >
-              Cadrer votre besoin{' '}
-              <span className="font-editorial-serif text-[#142737]">avant le premier échange.</span>
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#58656E]">
-              Sélectionnez votre contexte pour préparer les points clés à examiner et préremplir
-              directement le formulaire ci-dessous.
-            </p>
-          </div>
-          <Simulator onApplyToContact={onApplySimulator} />
-        </div>
-      </section>
-
-      {/* 10. Editorial Contact Panel with REAL ContactForm */}
+      {/* 6. Contact panel with optional orientation tool */}
       <section
         id="contact-accueil"
         aria-labelledby="contact-home-title"
@@ -849,7 +720,7 @@ const HomePage: React.FC<{
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="border-t-2 border-[#D98148] bg-[#142737] p-6 text-[#F7F6F1] sm:p-10 lg:p-14">
             <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-              <div className="lg:sticky lg:top-28">
+              <div className="min-w-0">
                 <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#E8A477]">
                   Parlons de votre espace
                 </p>
@@ -896,12 +767,26 @@ const HomePage: React.FC<{
                   </a>
                 </div>
 
-                <p className="editorial-eyebrow mt-10 text-xs font-semibold tracking-[0.12em] text-[#E8A477]">
-                  Marquage · Signalétique · Circulation
-                </p>
+                <div className="mt-8 border-t border-[#F7F6F1]/20 pt-6">
+                  <h3 className="text-base font-semibold text-[#F7F6F1]">Prochaines étapes</h3>
+                  <ol className="mt-4 space-y-3 text-sm leading-relaxed text-[#E4E9EC]">
+                    <li><span className="mr-2 font-semibold text-[#F0B182]">01</span>Décrivez votre site et votre besoin.</li>
+                    <li><span className="mr-2 font-semibold text-[#F0B182]">02</span>Précisez les zones et les contraintes à examiner.</li>
+                    <li><span className="mr-2 font-semibold text-[#F0B182]">03</span>Échangeons sur le périmètre de votre demande.</li>
+                  </ol>
+                </div>
               </div>
 
-              <div>
+              <div className="min-w-0">
+                <details id="simulateur" className="mb-5 rounded-lg border border-[#142737]/15 bg-[#F7F6F1]">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-[#142737] marker:hidden">
+                    <span>Préparer mon besoin (facultatif)</span>
+                    <ChevronDown className="h-4 w-4 shrink-0 text-[#A64A1D]" aria-hidden="true" />
+                  </summary>
+                  <div className="border-t border-[#142737]/10 p-3 sm:p-4">
+                    <Simulator onApplyToContact={onApplySimulator} />
+                  </div>
+                </details>
                 <ContactForm prefill={contactPrefill} />
               </div>
             </div>
@@ -909,7 +794,7 @@ const HomePage: React.FC<{
         </div>
       </section>
 
-      {/* 11. FAQ Split & Practical Guides */}
+      {/* 7. FAQ and practical resources */}
       <section
         id="questions"
         aria-labelledby="faq-title"
@@ -917,7 +802,7 @@ const HomePage: React.FC<{
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid items-start gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-            <div className="lg:sticky lg:top-28">
+            <div className="min-w-0">
               <p className="editorial-eyebrow text-xs font-semibold tracking-[0.12em] text-[#A64A1D]">
                 Questions fréquentes
               </p>
@@ -925,7 +810,7 @@ const HomePage: React.FC<{
                 id="faq-title"
                 className="mt-4 font-['Manrope'] text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#142737]"
               >
-                Les bons repères, dès le départ.
+                Questions fréquentes
               </h2>
               <p className="mt-4 max-w-sm text-base leading-relaxed text-[#58656E]">
                 Quelques réponses pour comprendre le périmètre des interventions et la manière
@@ -964,7 +849,7 @@ const HomePage: React.FC<{
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
-            <div className="grid gap-6 border-t border-[#142737]/15 pt-8 md:grid-cols-3">
+            <div className="grid gap-6 border-t border-[#142737]/15 pt-8 sm:grid-cols-2">
               {GUIDES.map((guide) => (
                 <a
                   key={guide.id}

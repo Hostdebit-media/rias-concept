@@ -237,7 +237,15 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 xl:gap-3">
+            <a href={COMPANY.phoneHref} onClick={() => trackEvent('phone_click', { placement: 'header' })} aria-label={`Appeler RIAS Concept au ${COMPANY.phoneDisplay}`} className="hidden min-h-11 items-center gap-1.5 text-xs font-semibold text-[#142737] hover:text-[#A64A1D] lg:inline-flex">
+              <Phone className="h-4 w-4 text-[#A64A1D]" aria-hidden="true" />
+              <span className="hidden xl:inline">{COMPANY.phoneDisplay}</span>
+            </a>
+            <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { placement: 'header' })} aria-label="Contacter RIAS Concept sur WhatsApp" className="hidden min-h-11 items-center gap-1.5 text-xs font-semibold text-[#142737] hover:text-[#A64A1D] lg:inline-flex">
+              <MessageCircle className="h-4 w-4 text-[#A64A1D]" aria-hidden="true" />
+              <span className="hidden xl:inline">WhatsApp</span>
+            </a>
             <a
               href="/contact/"
               onClick={(e) => {
@@ -334,7 +342,7 @@ export const Layout: React.FC<LayoutProps> = ({ currentRoute, onNavigate, childr
                 }}
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#142737] px-4 py-3 text-sm font-semibold text-[#F7F6F1] hover:bg-[#A64A1D]"
               >
-                Demander une étude de site
+                Demander un devis
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <div className="mt-3 flex flex-wrap gap-3 text-sm">

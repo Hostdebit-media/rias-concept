@@ -77,7 +77,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
     let script = document.querySelector<HTMLScriptElement>('script[data-rias-turnstile]');
     if (!script) {
       script = document.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&hl=fr';
       script.async = true;
       script.defer = true;
       script.dataset.riasTurnstile = 'true';
@@ -403,7 +403,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             name="role"
             type="text"
             autoComplete="organization-title"
-            placeholder="Ex. : Responsable HSE, Logistique, Maintenance"
+            placeholder="Ex. : Responsable HSE"
             value={role}
             onFocus={markFormStarted}
             onChange={(e) => setRole(e.target.value)}
@@ -464,7 +464,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
             id="contact-city"
             name="city"
             type="text"
-            placeholder="Ex. : Casablanca, Nouaceur, Berrechid"
+            placeholder="Ex. : Casablanca"
             value={city}
             onFocus={markFormStarted}
             onChange={(e) => setCity(e.target.value)}
@@ -504,7 +504,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           value={message}
           onFocus={markFormStarted}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Précisez la nature du site, les zones concernées ou vos objectifs de circulation..."
+          placeholder="Site, zones et besoin à traiter..."
           className="mt-1.5 w-full rounded-lg border border-[#142737]/20 bg-[#F7F6F1]/50 px-3.5 py-2.5 text-sm leading-relaxed text-[#142737] placeholder:text-[#142737]/60 focus:border-[#A64A1D] focus:outline-none"
         />
       </div>
@@ -547,7 +547,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
       </div>
 
       <div className="mt-5">
-        <p className="mb-2 text-xs font-medium text-[#142737]">Vérification de sécurité *</p>
+        <p className="mb-2 text-sm font-medium text-[#142737]">Vérification de sécurité *</p>
         <div ref={turnstileContainerRef} aria-label="Vérification anti-robot Cloudflare" />
         {turnstileError && <p role="alert" className="mt-2 text-xs font-medium text-[#A64A1D]">{turnstileError}</p>}
       </div>
@@ -653,16 +653,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({ prefill }) => {
           <Send className="h-4 w-4" aria-hidden="true" />
           {submitState.kind === 'submitting' ? 'Envoi en cours…' : 'Envoyer ma demande'}
         </button>
-        <p className="text-xs text-[#142737]/72">
-          Ou directement :{' '}
-          <a
-            href={`mailto:${COMPANY.email}`}
-            onClick={() => trackEvent('email_click', { placement: 'form_inline' })}
-            className="font-medium text-[#142737] underline underline-offset-2 hover:text-[#A64A1D]"
-          >
-            {COMPANY.email}
-          </a>
-        </p>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#34434E]">
+          <span className="font-medium">Ou directement :</span>
+          <a href={`mailto:${COMPANY.email}`} onClick={() => trackEvent('email_click', { placement: 'form_inline' })} className="font-semibold underline underline-offset-2 hover:text-[#A64A1D]">{COMPANY.email}</a>
+          <a href={COMPANY.phoneHref} onClick={() => trackEvent('phone_click', { placement: 'form_inline' })} className="font-semibold underline underline-offset-2 hover:text-[#A64A1D]">{COMPANY.phoneDisplay}</a>
+          <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('whatsapp_click', { placement: 'form_inline' })} className="font-semibold underline underline-offset-2 hover:text-[#A64A1D]">WhatsApp</a>
+        </div>
       </div>
     </form>
   );

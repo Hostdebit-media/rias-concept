@@ -701,7 +701,9 @@
 }
 
 .home-hero h1 {
-  max-width: 15ch;
+  max-width: 24ch;
+  font-size: clamp(2.2rem, 3.4vw, 2.95rem);
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -733,7 +735,7 @@
   }
 
   .home-hero h1 {
-    max-width: 18ch;
+    max-width: 100%;
   }
 }
 
@@ -1245,6 +1247,7 @@ header.sticky {
   }
 
   #accueil #home-hero-title {
+    max-width: 100%;
     margin-top: 1rem;
     font-size: clamp(2rem, 8.1vw, 2.65rem);
     line-height: 1.06;
@@ -1283,14 +1286,8 @@ header.sticky {
     font-size: clamp(1.65rem, 7vw, 2.15rem);
   }
 
-  #accueil .home-hero-proof {
-    margin-top: 1.5rem;
-    padding-top: 1.1rem;
-    gap: 1rem 0.75rem;
-  }
-
-  #accueil .home-hero-proof strong {
-    font-size: 1.65rem;
+  #accueil .editorial-hero-clip {
+    clip-path: none;
   }
 }
 
@@ -1302,5 +1299,27 @@ header.sticky {
   #accueil .home-hero-cta {
     padding-inline: 0.9rem;
     font-size: 0.68rem;
+  }
+}
+
+
+/* Homepage refinement: ensure contact, FAQ and compact orientation remain visible. */
+#contact-accueil details > summary {
+  list-style: none;
+}
+#contact-accueil details > summary::-webkit-details-marker {
+  display: none;
+}
+#contact-accueil details[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+#accueil .editorial-hero-clip {
+  clip-path: polygon(5% 0, 100% 0, 100% 94%, 0 100%, 0 7%);
+}
+
+@media (max-width: 767px) {
+  #accueil .editorial-hero-clip {
+    clip-path: none;
   }
 }

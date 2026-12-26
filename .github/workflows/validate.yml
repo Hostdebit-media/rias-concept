@@ -25,6 +25,8 @@ jobs:
         run: npm run lint
       - name: Public SEO regression tests
         run: npm run test:seo
+      - name: Contact API delivery contract (mocked providers)
+        run: npm run test:contact:flow
       - name: Mobile navigation regression tests
         run: npm run test:mobile-navigation
       - name: Production asset build
